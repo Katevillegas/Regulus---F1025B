@@ -1,0 +1,562 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Regulus Lab · Reto F1025B</title>
+<meta name="description" content="Equipos Regulus S.A. de C.V. · Landing del cohete del reto F1025B, Tec de Monterrey.">
+<meta name="theme-color" content="#0B1C33">
+<link rel="icon" href="logo.png">
+<link href="https://fonts.googleapis.com/css2?family=Russo+One&family=Inter:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{--azul:#0B1C33;--dorado:#DAA520;--cient:#7E94A3;--noche:#050D1A;--texto:#EEF2F6;--tit:'Russo One','Arial Black',Impact,sans-serif;--cue:'Inter',system-ui,sans-serif}
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth}
+body{font-synthesis:none;background:var(--noche);color:var(--texto);font:400 1.05rem/1.65 var(--cue);overflow-x:hidden}
+:focus-visible{outline:2px solid var(--dorado);outline-offset:3px}
+#stars{position:fixed;inset:0;z-index:0;pointer-events:none}
+header,main,footer,nav{position:relative;z-index:1}
+nav{position:fixed;top:0;left:0;right:0;z-index:20;display:flex;justify-content:space-between;align-items:center;padding:.6rem 1.3rem;background:linear-gradient(var(--noche),transparent)}
+nav a.m{display:flex;align-items:center;gap:.55rem;text-decoration:none;color:var(--texto);font:800 1rem var(--tit);letter-spacing:.2em}
+nav img{height:40px}
+nav ul{display:flex;gap:1.8rem;list-style:none;padding:0}
+nav ul a{color:var(--cient);text-decoration:none;font-size:.74rem;letter-spacing:.3em;text-transform:uppercase}nav ul a:hover{color:var(--dorado)}
+@media(max-width:720px){nav ul{display:none}}
+
+.cosmos{position:fixed;inset:0;z-index:0;pointer-events:none;opacity:.5}
+.cosmos svg{width:100%;height:100%}
+.cosmos::after{content:"";position:absolute;inset:0;background:radial-gradient(ellipse at 50% 40%,rgba(5,13,26,.15),rgba(5,13,26,.82) 100%)}
+.neb .deriva{position:absolute;inset:-6%}
+.neb .deriva svg,.neb .cintas{width:100%;height:100%;position:absolute;inset:0}
+
+.neb .velo{position:absolute;inset:0;background:radial-gradient(ellipse at 50% 28%,rgba(5,13,26,.62),rgba(5,13,26,.12) 60%),linear-gradient(transparent 55%,rgba(5,13,26,.9))}
+@keyframes deriva{to{transform:scale(1.12) translate(-2%,2%) rotate(1.5deg)}}
+@keyframes ondea{to{transform:translateY(-3%) scaleY(1.08)}}
+/* ===== HERO ===== */
+.hero{position:relative;min-height:112vh;overflow:hidden;display:flex;flex-direction:column;align-items:center;text-align:center;padding:6.5rem 1rem 0}
+.neb{position:absolute;inset:0;z-index:0;overflow:hidden}
+
+.ey{position:relative;z-index:3;font:500 .78rem var(--cue);letter-spacing:.5em;color:var(--cient);text-transform:uppercase}
+.ey b{display:block;margin-top:.5rem;font-weight:500;letter-spacing:.3em;font-size:.68rem;opacity:.8}
+.eqgr{position:relative;z-index:3;margin-top:1.1rem;font:400 clamp(1rem,2.6vw,1.3rem) var(--tit);letter-spacing:.32em;text-transform:uppercase;color:var(--texto)}
+.eqgr i{font-style:normal;color:var(--dorado);margin:0 .6em}
+.rtl{display:flex;align-items:center;gap:1rem;margin-top:1.6rem}
+.rtl img{width:84px;height:auto;flex:none}
+.rtl span{color:var(--cient);font-size:.9rem}
+footer img.rt{width:84px;margin:1.4rem auto .5rem;display:block}
+.frase{position:relative;z-index:3;margin-top:1.4rem;font:400 clamp(2rem,6.4vw,4.8rem)/1.05 var(--tit);max-width:12em;text-transform:uppercase;letter-spacing:.05em}
+.frase,h2,.ley{background:linear-gradient(180deg,#ffffff 8%,#f1dfa6 52%,#DAA520 100%);-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-fill-color:transparent;filter:drop-shadow(0 3px 18px rgba(5,13,26,.85))}
+.sub{position:relative;z-index:3;color:var(--cient);font-size:.95rem;max-width:34ch}
+.cta{position:relative;z-index:3;margin-top:1.6rem}
+.escena{position:relative;z-index:2;width:100%;display:flex;justify-content:center;margin-top:1.6rem}
+.logo-hero{width:min(400px,72vw);height:auto;filter:drop-shadow(0 14px 40px rgba(0,0,0,.75)) drop-shadow(0 0 46px rgba(218,165,32,.3))}
+.planeta{position:absolute;left:50%;bottom:-70vw;width:max(150vw,1300px);aspect-ratio:1;transform:translateX(-50%);border-radius:50%;z-index:1;overflow:hidden;box-shadow:0 0 0 2px rgba(218,165,32,.4),0 0 100px 24px rgba(126,148,163,.4),0 0 260px 70px rgba(218,165,32,.2)}
+.planeta .t{position:absolute;inset:-25%;filter:url(#marmol);background:radial-gradient(circle at 30% 20%,#1f5086,transparent 36%),radial-gradient(circle at 72% 38%,#7E94A3,transparent 28%),radial-gradient(circle at 46% 66%,#DAA520,transparent 22%),radial-gradient(circle at 18% 70%,#16345c,transparent 40%),radial-gradient(circle at 82% 82%,#0f2a4d,transparent 45%),#0B1C33}
+.planeta::after{content:"";position:absolute;inset:0;border-radius:50%;background:radial-gradient(circle at 50% 0,transparent 52%,rgba(5,13,26,.9) 100%)}
+@keyframes gira{to{transform:rotate(360deg)}}
+.poli{width:100%;filter:drop-shadow(0 0 30px rgba(218,165,32,.5))}
+.poli .l{stroke:#DAA520;stroke-width:1.4;fill:none;opacity:.85;animation:pulso 4s ease-in-out infinite}
+@keyframes pulso{50%{opacity:.35}}
+.logoc{animation:flota 6s ease-in-out infinite;transform-origin:center}
+@keyframes flota{50%{transform:translateY(-10px)}}
+.panel{position:relative;z-index:3;margin:3.5rem auto 0;display:flex;flex-direction:column;align-items:center;gap:.9rem;padding-bottom:5rem}
+.ley{font:800 clamp(1.4rem,3.6vw,2.3rem) var(--tit);letter-spacing:.2em;text-transform:uppercase}
+.ley i{font-style:normal}@keyframes parp{50%{opacity:.2}}
+.reloj{display:flex;align-items:center;gap:1.3rem;flex-wrap:wrap;justify-content:center;background:rgba(11,28,51,.78);backdrop-filter:blur(6px);border:1px solid rgba(126,148,163,.4);border-radius:24px;padding:.9rem 1.4rem}
+.an{position:relative;width:92px;height:92px}.an svg{width:100%;height:100%;transform:rotate(-90deg)}
+.an circle{fill:none;stroke-width:6}.an .b{stroke:rgba(126,148,163,.25)}.an .p{stroke:var(--dorado);stroke-linecap:round;transition:stroke-dashoffset 1s linear}
+.an b{position:absolute;inset:0;display:grid;place-items:center;font:700 .95rem var(--tit)}
+.cu{display:flex;gap:1.1rem}.cu div{min-width:3.4rem}
+.cu strong{display:block;font:800 clamp(1.8rem,5vw,2.7rem)/1 var(--tit);color:var(--dorado)}.cu span{font-size:.75rem;color:var(--cient)}
+.vent{font-size:.85rem;color:var(--cient)}
+.btn{display:inline-block;padding:.85rem 2.4rem;border:1.5px solid var(--dorado);border-radius:2px;background:rgba(5,13,26,.45);color:var(--dorado);font:700 .95rem var(--tit);letter-spacing:.3em;text-transform:uppercase;text-decoration:none;box-shadow:0 0 28px rgba(218,165,32,.3);transition:.25s}
+.btn:hover{background:var(--dorado);color:var(--azul);box-shadow:0 0 46px rgba(218,165,32,.7)}
+.reloj{position:relative;display:flex;align-items:center;gap:1.6rem;flex-wrap:wrap;justify-content:center;padding:1.3rem 1.8rem;border-radius:6px;background:linear-gradient(180deg,rgba(11,28,51,.85),rgba(5,13,26,.9));border:1px solid rgba(218,165,32,.55);box-shadow:0 0 50px rgba(218,165,32,.18),inset 0 0 40px rgba(0,0,0,.5);backdrop-filter:blur(8px)}
+.reloj::before,.reloj::after{content:"";position:absolute;width:20px;height:20px;border:2px solid var(--dorado)}
+.reloj::before{top:-2px;left:-2px;border-right:0;border-bottom:0}.reloj::after{bottom:-2px;right:-2px;border-left:0;border-top:0}
+.an{width:130px;height:130px}.an b{font:400 1.35rem var(--tit);color:var(--dorado)}
+.blq{display:flex;flex-direction:column;align-items:center;gap:.8rem}
+.tm{font:500 .7rem var(--cue);letter-spacing:.45em;text-transform:uppercase;color:var(--cient)}
+.tiles{display:flex;gap:.7rem}
+.cd{position:relative;min-width:clamp(62px,17vw,112px);padding:.7rem .4rem .55rem;border-radius:6px;text-align:center;background:linear-gradient(180deg,#14305a,#0B1C33 55%,#06101f);border:1px solid rgba(126,148,163,.45);box-shadow:inset 0 1px 0 rgba(255,255,255,.12),0 8px 22px rgba(0,0,0,.5)}
+.cd::after{content:"";position:absolute;left:0;right:0;top:46%;height:1px;background:rgba(0,0,0,.65)}
+.cd strong{display:block;font:400 clamp(2.1rem,8vw,4.2rem)/1 var(--tit);font-variant-numeric:tabular-nums;background:linear-gradient(180deg,#fff,#f1dfa6 55%,#DAA520);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;filter:drop-shadow(0 0 14px rgba(218,165,32,.5))}
+.cd span{display:block;margin-top:.35rem;font:500 .64rem var(--cue);letter-spacing:.28em;text-transform:uppercase;color:var(--cient)}
+.cd.s{border-color:var(--dorado);box-shadow:0 0 22px rgba(218,165,32,.35),inset 0 1px 0 rgba(255,255,255,.12)}
+/* ===== SECCIONES ===== */
+section{position:relative;padding:6rem 1.3rem;max-width:1080px;margin:0 auto}
+.fondo{max-width:none;background:linear-gradient(transparent,rgba(11,28,51,.62) 14%,rgba(11,28,51,.62) 86%,transparent);backdrop-filter:blur(2px)}
+.in{max-width:1080px;margin:0 auto}
+h2{font:800 clamp(1.7rem,4.4vw,2.9rem)/1.1 var(--tit);margin-bottom:1rem;max-width:14em;text-transform:uppercase;letter-spacing:.06em}
+p.l{max-width:56ch;color:#C9D3DC}
+.dos{display:grid;grid-template-columns:1fr 1fr;gap:2.5rem;align-items:center}
+@media(max-width:760px){.dos{grid-template-columns:1fr}}
+.dos svg{width:100%;height:auto;overflow:visible}
+.cr{display:grid;gap:.8rem;margin-top:1.6rem}
+.cr div{border-left:3px solid var(--dorado);padding:.2rem 1rem}.cr b{font:700 1.15rem var(--tit);display:block}.cr span{color:var(--cient);font-size:.92rem}
+.anat{position:relative;margin-top:2rem}
+.anat svg{width:100%;max-height:560px;overflow:visible}
+.dato text.v{font:700 22px var(--tit);fill:#EEF2F6}.dato text.k{font:500 13px var(--cue);fill:#7E94A3}
+.tabla{overflow-x:auto;margin-top:1.6rem;border:1px solid rgba(126,148,163,.35);border-radius:18px;background:rgba(5,13,26,.6)}
+table{width:100%;border-collapse:collapse;min-width:520px}
+th,td{padding:.85rem 1.1rem;text-align:left;border-bottom:1px solid rgba(126,148,163,.2)}
+th{font:700 .95rem var(--tit);color:var(--dorado)}td:nth-child(n+3){color:var(--cient)}tr:last-child td{border:0}
+.pend{display:inline-block;margin-top:1rem;padding:.3rem .9rem;border:1px solid var(--dorado);border-radius:999px;color:var(--dorado);font-size:.85rem}
+.fics{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:1.2rem;margin-top:2rem}
+.fic,.mc{padding:1.3rem 1.4rem;border:1px solid rgba(126,148,163,.35);border-radius:18px;background:rgba(5,13,26,.6)}
+.fic h3{font:700 1.1rem var(--tit);color:var(--dorado);margin-bottom:.7rem;letter-spacing:.04em}
+.fic dl,.mc dl{display:grid;grid-template-columns:1fr auto;gap:.4rem 1rem;font-size:.92rem}
+.fic dt,.mc dt{color:var(--cient)}.fic dd,.mc dd{margin:0;text-align:right;font-variant-numeric:tabular-nums}
+.sub3{font:700 1.3rem var(--tit);margin:3rem 0 .6rem;letter-spacing:.04em}
+.empuje{margin-top:1.4rem;padding:1rem;border:1px solid rgba(126,148,163,.35);border-radius:18px;background:rgba(5,13,26,.6)}.empuje svg{width:100%;height:auto}
+.stats{display:flex;flex-wrap:wrap;gap:1rem 2.4rem;margin-top:1.4rem}.stats b{display:block;font:400 1.7rem var(--tit);color:var(--dorado)}.stats span{font-size:.82rem;color:var(--cient)}
+.nota{margin-top:1rem;font-size:.85rem;color:var(--cient)}
+.mis{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,440px),1fr));gap:1.6rem;margin-top:2rem;align-items:start}
+.mc .tag{display:inline-block;padding:.2rem .9rem;border:1px solid var(--dorado);border-radius:999px;color:var(--dorado);font-size:.8rem;letter-spacing:.12em}
+.mc h3{font:800 1.6rem var(--tit);margin:.7rem 0 .2rem;letter-spacing:.05em;text-transform:uppercase}
+.mc .fec{color:var(--cient);font-size:.9rem}
+.mc img{display:block;width:100%;height:auto;border-radius:12px;margin:1rem 0}
+.mc h4{font:700 .95rem var(--tit);color:var(--dorado);margin:1.2rem 0 .3rem;letter-spacing:.05em}
+.mc p{color:#C9D3DC;font-size:.95rem}.mc .fol{margin-top:1rem;font-size:.72rem;color:var(--cient);word-break:break-all}
+.graf{margin-top:2rem}.graf svg{width:100%;height:auto}
+.ruta svg{width:100%;height:auto;overflow:visible;margin-top:1.5rem}
+.ruta text{font:700 17px var(--tit);fill:#EEF2F6}.ruta .s{font:500 12px var(--cue);fill:#7E94A3}
+.eq{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:1.6rem;margin-top:2.4rem}
+.ojo{text-align:center}
+.ojo .c{width:150px;height:150px;margin:0 auto 1rem;border-radius:50%;display:grid;place-items:center;font:800 2.2rem var(--tit);color:var(--dorado);border:6px solid #1a3558;outline:2px solid var(--dorado);outline-offset:4px;background:radial-gradient(circle at 35% 30%,#1f5086,#0B1C33 65%);box-shadow:inset 0 0 40px rgba(0,0,0,.6),0 0 30px rgba(218,165,32,.3)}
+.ojo h3{font:700 1.15rem/1.2 var(--tit)}
+footer{text-align:center;padding:4rem 1.3rem 5rem;background:var(--azul);border-top:1px solid rgba(218,165,32,.4)}
+footer img{width:100px;margin-bottom:.8rem}footer p{color:var(--cient);font-size:.9rem}footer a{color:var(--dorado)}
+#musica{background:none;border:0;color:var(--cient);font:500 .74rem var(--cue);letter-spacing:.3em;text-transform:uppercase;cursor:pointer;padding:.4rem 0}
+#musica:hover,#musica[aria-pressed="true"]{color:var(--dorado)}
+.nd{display:flex;align-items:center;gap:1.6rem}
+#vb{position:fixed;right:1.3rem;top:3.6rem;z-index:30;display:none}#vb.on{display:block}#vol{width:90px;accent-color:var(--dorado)}
+
+/* ===== Ampliación: checklist del profesor ===== */
+.pc{display:inline-block;padding:.15rem .7rem;border:1px dashed var(--dorado);border-radius:8px;color:var(--dorado);font-size:.82rem;line-height:1.45;background:rgba(218,165,32,.08)}
+.mt{margin-top:1.2rem}
+.lema{font:800 clamp(1.3rem,3.4vw,2.1rem)/1.25 var(--tit);color:var(--dorado);margin:2rem 0 0;max-width:24em}
+.logos{display:flex;gap:1.6rem;align-items:center;flex-wrap:wrap;margin-top:1.8rem}.logos img{height:96px;width:auto}
+.fig{margin:0}.fig img{display:block;width:100%;height:auto;border-radius:12px;border:1px solid rgba(126,148,163,.35)}.fig figcaption{margin-top:.5rem;font-size:.85rem;color:var(--cient)}
+.gal{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:1rem;margin-top:1.2rem}
+.gal.g2{grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr))}
+.gal .fig img{aspect-ratio:3/4;object-fit:cover}.gal.g2 .fig img{aspect-ratio:auto}.gal .fig.c img{aspect-ratio:auto;object-fit:contain;background:#eef0f2}
+.grupal{max-width:760px;margin:2rem auto 0}
+.ojo .c{position:relative;overflow:hidden}.ojo .c img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 22%;border-radius:50%;display:block}.ojo .pc{margin-top:.7rem}
+.ets{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:1.2rem;margin-top:2rem}
+.et{padding:1.2rem 1.3rem;border:1px solid rgba(126,148,163,.35);border-radius:18px;background:rgba(5,13,26,.6)}
+.et .n{font:800 1.6rem var(--tit);color:var(--dorado)}.et h3{font:700 1.05rem/1.2 var(--tit);margin:.3rem 0 .5rem}.et p{font-size:.92rem;color:#C9D3DC}.et .fe{margin-top:.7rem;font-size:.85rem;color:var(--cient)}
+.vids{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:1.4rem;margin-top:1.2rem}
+.vid h4{font:700 .95rem var(--tit);color:var(--dorado);margin-bottom:.5rem;letter-spacing:.05em}.vid video{display:block;width:100%;border-radius:12px;background:#000}
+.barras{margin-top:2rem;padding:1rem;border:1px solid rgba(126,148,163,.35);border-radius:18px;background:rgba(5,13,26,.6)}.barras svg{width:100%;height:auto}
+.fics.c1{grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr))}
+.btns{display:flex;gap:1rem;flex-wrap:wrap;margin-top:1.2rem}
+.btn.off{opacity:.6;cursor:default}
+nav ul{gap:1.1rem}nav ul a{letter-spacing:.16em;font-size:.68rem}
+@media(max-width:1100px){nav ul{display:none}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<filter id="tinta" x="0" y="0" width="100%" height="100%" color-interpolation-filters="sRGB"><feTurbulence type="turbulence" baseFrequency=".0045 .0075" numOctaves="4" seed="11"/><feColorMatrix type="matrix" values="1 0 0 0 0  1 0 0 0 0  1 0 0 0 0  0 0 0 0 1"/><feComponentTransfer><feFuncR type="table" tableValues=".02 .06 .10 .18 .49 .85 .95 .18 .05"/><feFuncG type="table" tableValues=".06 .16 .30 .42 .58 .65 .85 .30 .10"/><feFuncB type="table" tableValues=".12 .30 .52 .66 .64 .13 .30 .52 .22"/></feComponentTransfer></filter>
+<filter id="tinta2" x="0" y="0" width="100%" height="100%" color-interpolation-filters="sRGB"><feTurbulence type="turbulence" baseFrequency=".003 .006" numOctaves="4" seed="4"/><feColorMatrix type="matrix" values="1 0 0 0 0  1 0 0 0 0  1 0 0 0 0  0 0 0 0 1"/><feComponentTransfer><feFuncR type="table" tableValues=".02 .05 .09 .16 .49 .85 .30 .08"/><feFuncG type="table" tableValues=".05 .14 .28 .40 .58 .65 .45 .14"/><feFuncB type="table" tableValues=".10 .28 .50 .64 .64 .13 .50 .30"/></feComponentTransfer></filter>
+<filter id="suave"><feGaussianBlur stdDeviation="22"/></filter>
+<filter id="marmol"><feTurbulence type="fractalNoise" baseFrequency=".006 .011" numOctaves="3" seed="7" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="280"/></filter>
+<filter id="marmol2"><feTurbulence type="fractalNoise" baseFrequency=".004 .008" numOctaves="3" seed="3" result="n"><animate attributeName="baseFrequency" dur="40s" values=".004 .008;.006 .010;.004 .008" repeatCount="indefinite"/></feTurbulence><feDisplacementMap in="SourceGraphic" in2="n" scale="320"/></filter>
+<radialGradient id="glow"><stop offset="0" stop-color="#DAA520" stop-opacity=".55"/><stop offset="1" stop-color="#DAA520" stop-opacity="0"/></radialGradient>
+<linearGradient id="casco" x1="0" x2="1"><stop offset="0" stop-color="#0d2038"/><stop offset=".5" stop-color="#27415f"/><stop offset="1" stop-color="#0a1729"/></linearGradient>
+<linearGradient id="llama" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff6d0"/><stop offset=".4" stop-color="#DAA520"/><stop offset="1" stop-color="#DAA520" stop-opacity="0"/></linearGradient>
+<linearGradient id="metal" x1="0" x2="1"><stop offset="0" stop-color="#08111e"/><stop offset=".2" stop-color="#2b4668"/><stop offset=".4" stop-color="#e4edf5"/><stop offset=".52" stop-color="#a3b7ca"/><stop offset=".78" stop-color="#3b5676"/><stop offset="1" stop-color="#060d19"/></linearGradient>
+<linearGradient id="oro" x1="0" x2="1"><stop offset="0" stop-color="#6e500d"/><stop offset=".35" stop-color="#DAA520"/><stop offset=".5" stop-color="#fff0b0"/><stop offset=".7" stop-color="#DAA520"/><stop offset="1" stop-color="#5e440b"/></linearGradient>
+<linearGradient id="aleta" x1="0" x2="1"><stop offset="0" stop-color="#050c17"/><stop offset=".5" stop-color="#22406a"/><stop offset="1" stop-color="#08162a"/></linearGradient>
+<radialGradient id="cristal" cx=".35" cy=".3" r=".8"><stop offset="0" stop-color="#cfe6f8"/><stop offset=".45" stop-color="#2f6aa3"/><stop offset="1" stop-color="#06142a"/></radialGradient>
+<filter id="b1"><feGaussianBlur stdDeviation="1.2"/></filter><filter id="b3"><feGaussianBlur stdDeviation="3"/></filter><filter id="b7"><feGaussianBlur stdDeviation="7"/></filter>
+<g id="cohete">
+<path d="M-24 36L-50 88V110L-24 84z" fill="url(#aleta)" stroke="#DAA520" stroke-width=".9"/><path d="M24 36L50 88V110L24 84z" fill="url(#aleta)" stroke="#DAA520" stroke-width=".9"/>
+<path d="M0-94C-17-60-24-24-24 28V86H24V28C24-24 17-60 0-94z" fill="url(#metal)"/>
+<path d="M0-94C-17-60-24-24-24 28V86H24V28C24-24 17-60 0-94z" fill="none" stroke="#0a1626" stroke-width="1"/>
+<rect x="-24" y="26" width="48" height="5" fill="url(#oro)"/><rect x="-24" y="62" width="48" height="3" fill="url(#oro)"/>
+<path d="M-23-12H23M-24 46H24M-24 76H24" stroke="#000" stroke-opacity=".35" stroke-width=".8"/>
+<circle cy="-22" r="11.5" fill="url(#oro)"/><circle cy="-22" r="8.6" fill="url(#cristal)"/><ellipse cx="-3" cy="-26" rx="3.4" ry="2" fill="#fff" opacity=".7" transform="rotate(-30 -3 -26)"/>
+<path d="M-10-72C-15-42-15-4-15 66" stroke="#fff" stroke-opacity=".38" stroke-width="3" stroke-linecap="round" fill="none" filter="url(#b1)"/>
+<path d="M-12 86h24l5 14h-34z" fill="#121d2e" stroke="#4d6380" stroke-width="1"/><ellipse cy="99" rx="11" ry="3" fill="#ffd56a" filter="url(#b1)"/>
+</g>
+<g id="pluma">
+<path d="M-17 98C-36 152-28 214 0 292 28 214 36 152 17 98z" fill="url(#llama)" opacity=".6" filter="url(#b3)"/>
+<path d="M-10 98C-21 142-15 192 0 238 15 192 21 142 10 98z" fill="#f7c948" opacity=".9" filter="url(#b1)"/>
+<path d="M-5 98C-8 126-4 152 0 172 4 152 8 126 5 98z" fill="#fffbe8"/>
+<g fill="#b5c3d2" filter="url(#b7)"><circle cx="-24" cy="236" r="24" opacity=".35"/><circle cx="22" cy="252" r="28" opacity=".3"/><circle cx="-4" cy="276" r="34" opacity=".28"/><circle cx="0" cy="206" r="18" opacity=".3"/></g>
+</g>
+</defs></svg>
+<div class="cosmos" aria-hidden="true"><svg preserveAspectRatio="xMidYMid slice" viewBox="0 0 1200 800"><rect width="1200" height="800" filter="url(#tinta2)"/></svg></div>
+<canvas id="stars" aria-hidden="true"></canvas>
+
+<nav><a class="m" href="#inicio"><img src="logo.png" alt="Logo de Regulus">REGULUS LAB</a>
+<div class="nd"><ul><li><a href="#inicio">Inicio</a></li><li><a href="#equipo">Equipo</a></li><li><a href="#porque">El reto</a></li><li><a href="#camino">Ruta</a></li><li><a href="#anatomia">Diseño</a></li><li><a href="#vuelo">Vuelo</a></li><li><a href="#misiones">Misiones</a></li><li><a href="#datos">Resultados</a></li><li><a href="#aprendizajes">Aprendizajes</a></li></ul><button id="musica" aria-pressed="false">♫ Sonido</button></div></nav>
+
+<header class="hero" id="inicio">
+  <div class="neb" aria-hidden="true"><div class="deriva"><svg preserveAspectRatio="xMidYMid slice" viewBox="0 0 1200 800"><rect width="1200" height="800" filter="url(#tinta)"/></svg></div>
+<svg class="cintas" preserveAspectRatio="none" viewBox="0 0 1200 800"><g filter="url(#suave)" style="mix-blend-mode:screen"><path d="M-100 560C200 380 420 520 700 300S1100 120 1320 60" stroke="#DAA520" stroke-width="46" fill="none" opacity=".55"/><path d="M-100 640C260 520 520 620 760 430S1120 260 1320 210" stroke="#7E94A3" stroke-width="60" fill="none" opacity=".5"/><path d="M-100 480C150 300 380 360 640 190S1000 20 1320 -20" stroke="#2f7fd1" stroke-width="40" fill="none" opacity=".55"/></g></svg>
+<div class="velo"></div></div>
+  <p class="ey">— Reto F1025B —<b>Equipos Regulus S.A. de C.V.</b></p>
+  <div class="planeta" aria-hidden="true"><div class="t"></div></div>
+  <div class="escena"><img class="logo-hero" src="logo.png" alt="Logo de Regulus: parche bordado con conejillo de indias astronauta y cohete"></div>
+  <p class="eqgr">Equipo 4<i>·</i>Grupo 503</p>
+  <p class="eqgr" style="margin-top:.2rem;font-size:clamp(.85rem,2.2vw,1.05rem)">Cohete Astrion</p>
+  <h1 class="frase">Un cohete, cuatro mentes y un cielo por conquistar</h1>
+  <div class="cta"><a class="btn" href="#porque">Iniciar misión ›</a></div>
+  <div class="panel">
+    <p class="ley">Misión GAMMA completada</p>
+    <p class="sub">Lanzamiento exitoso y recuperación total del cohete.</p>
+    <div class="reloj" role="group" aria-label="Resultado del vuelo GAMMA">
+      <div class="an"><svg viewBox="0 0 100 100"><circle class="b" cx="50" cy="50" r="44"/><circle class="p" id="arco" cx="50" cy="50" r="44" stroke-dasharray="276.46" stroke-dashoffset="276.46"/></svg><b id="pct">0%</b></div>
+      <div class="blq"><p class="tm">Apogeo del vuelo</p>
+      <div class="tiles"><div class="cd"><strong>61.6</strong><span>predicho (m)</span></div><div class="cd"><strong>58</strong><span>real (m)</span></div><div class="cd s"><strong>6.2%</strong><span>error</span></div></div></div>
+    </div>
+    <p class="vent">Viernes 4 de diciembre de 2026, 8:46 a. m.</p>
+  </div>
+</header>
+
+<main>
+
+<section id="identidad"><div class="in">
+  <h2>Somos Regulus</h2>
+  <p class="l">Un equipo, un cohete y una forma de trabajar: calcular primero y lanzar después.</p>
+  <div class="fics c1">
+    <div class="fic"><h3>El equipo</h3><dl><dt>Nombre</dt><dd>Regulus</dd><dt>Empresa</dt><dd>Equipos Regulus S.A. de C.V.</dd><dt>Equipo</dt><dd>4</dd><dt>Grupo</dt><dd>503</dd></dl></div>
+    <div class="fic"><h3>El cohete</h3><dl><dt>Nombre</dt><dd>Astrion</dd><dt>Reto</dt><dd>F1025B</dd><dt>Edición</dt><dd>Rocket Tec Sinaloa 2026</dd></dl></div>
+    <div class="fic"><h3>La institución</h3><dl><dt>Universidad</dt><dd>Tec de Monterrey</dd><dt>Campus</dt><dd>Sinaloa</dd></dl></div>
+  </div>
+  <p class="lema">«No dejamos el éxito al azar, lo calculamos»</p>
+  <div class="logos"><img src="logo.png" alt="Logo de Regulus: parche bordado con conejillo de indias astronauta y cohete" width="637" height="720" loading="lazy"><img src="rocket-tec.png" alt="Logotipo de Rocket Tec Sinaloa 2026" width="493" height="500" loading="lazy"></div>
+</div></section>
+
+<section class="fondo" id="equipo"><div class="in">
+  <h2>Las personas detrás del cohete</h2>
+  <p class="l">Cuatro integrantes de Regulus, con bata, gafete y casco el día del lanzamiento.</p>
+  <figure class="fig grupal"><img src="img/foto-antes.jpg" alt="Los cuatro integrantes del equipo con bata blanca y casco naranja, de pie sobre el pasto" width="1100" height="825" loading="lazy"><figcaption>El equipo Regulus antes del lanzamiento.</figcaption></figure>
+  <div class="eq">
+    <div class="ojo"><div class="c"><img src="img/equipo-kate.jpg" alt="Retrato de Kate Suri Villegas Sapiens" width="480" height="640" loading="lazy"></div><h3>Kate Suri Villegas Sapiens</h3><p class="mt" style="font-size:.9rem;color:#C9D3DC"><strong>Liderazgo, Pruebas y Simulación RPL:</strong> Coordinó la organización general del proyecto para que todo avanzara en tiempo y forma. Estuvo al frente de la simulación del RPL, las pruebas de paracaídas y la prueba estática, asegurando que cada ensayo y simulación cumpliera su propósito.</p></div>
+    <div class="ojo"><div class="c"><img src="img/equipo-alondra.png" alt="Retrato de Alondra Vanessa Sánchez Ayala" width="227" height="233" loading="lazy"></div><h3>Alondra Vanessa Sánchez Ayala</h3><p class="mt" style="font-size:.9rem;color:#C9D3DC"><strong>Documentación, Gestión de Archivos y Reportes:</strong> Mantuvo el orden de toda la información del equipo en la carpeta de Teams, cuidando que cada archivo tuviera el nombre correcto y quedara en su lugar. Lideró la redacción y consolidación de los reportes integrando las aportaciones de todos.</p></div>
+    <div class="ojo"><div class="c"><img src="img/equipo-cutberto.jpg" alt="Retrato de Cutberto Ibarra Figueroa" width="480" height="454" loading="lazy"></div><h3>Cutberto Ibarra Figueroa</h3><p class="mt" style="font-size:.9rem;color:#C9D3DC"><strong>Diseño CAD, Simulaciones en SolidWorks y Logística de Lanzamiento:</strong> Desarrolló las piezas y simulaciones técnicas en SolidWorks para validar el diseño antes de pasar a campo. Además, ayudó a mantener el orden y la coordinación operativa durante el lanzamiento final.</p></div>
+    <div class="ojo"><div class="c"><img src="img/equipo-david.png" alt="Retrato de David Benito Zazueta Felix" width="202" height="276" loading="lazy"></div><h3>David Benito Zazueta Felix</h3><p class="mt" style="font-size:.9rem;color:#C9D3DC"><strong>Registro Audiovisual y Evidencias:</strong> Capturó los videos y fotografías clave de las pruebas y el proceso para respaldar cada etapa del proyecto. Se encargó de transferir el material de forma ordenada y verificar que las evidencias estuvieran completas.</p></div>
+  </div>
+  <h3 class="sub3">Cómo trabajamos juntos</h3>
+  <p class="l">El equipo muestra una dinámica bien articulada donde cada integrante cubre una etapa clave del ciclo de trabajo. Kate orienta la organización general y las pruebas, Cutberto respalda el diseño técnico y el orden del lanzamiento, David resguarda la evidencia visual y Alondra consolida los archivos y reportes. Gracias a esta coordinación, el proyecto avanza con claridad desde las simulaciones y pruebas hasta la documentación final.</p>
+</div></section>
+
+<section id="porque"><div class="in dos">
+  <div>
+    <h2>Lanzar es la mitad: entender por qué vuela, la otra</h2>
+    <p class="l">En el reto F1025B construimos un cohete propio y lo mandamos al cielo apoyándonos en la física: fuerzas, movimiento y mucha prueba. Queremos que despegue bien y que regrese entero.</p>
+    <div class="cr"><div><b>Despegue limpio</b><span>Un vuelo estable, de la rampa al punto más alto.</span></div><div><b>Regreso a salvo</b><span>Recuperar el cohete para comprobar lo que logró.</span></div></div>
+    <p class="l mt">Nuestro objetivo es lograr lanzamientos exitosos con nuestro cohete Astrion y recuperarlo completo.</p>
+    <h3 class="sub3">Por qué predecir antes de experimentar</h3>
+    <p class="l">Calcular antes de lanzar nos permite llegar al campo con pesos y medidas verificados y con una simulación favorable. Así el lanzamiento comprueba lo que calculamos y no depende del azar.</p>
+    <h3 class="sub3">Física, Matemáticas y Computación</h3>
+    <div class="cr"><div><b>Física</b><span>Entender las fuerzas y el movimiento del vuelo.</span></div><div><b>Matemáticas</b><span>Convertirlos en un modelo que predice el vuelo.</span></div><div><b>Computación</b><span>Simular y calcular con MATLAB y Rocket Physics Lab Sinaloa.</span></div></div>
+    <h3 class="sub3">Socio formador</h3>
+    <p class="l">Agradecemos a Optimen y al Clúster Aeroespacial del Bajío, socio formador del reto.</p>
+    <div class="rtl"><img src="rocket-tec.png" alt="Logotipo de Rocket Tec Sinaloa 2026"><span>Rocket Tec Sinaloa 2026, el reto F1025B</span></div>
+  </div>
+  <!-- Dos cohetes alrededor de un pequeño mundo tejido -->
+  <svg viewBox="0 0 400 420" role="img" aria-label="Cohete despegando sobre un planeta">
+    <defs><clipPath id="card"><rect width="400" height="420" rx="18"/></clipPath><clipPath id="cp"><circle cx="200" cy="650" r="390"/></clipPath><linearGradient id="cielo" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#050D1A"/><stop offset="1" stop-color="#17375f"/></linearGradient></defs>
+    <g clip-path="url(#card)"><rect width="400" height="420" fill="url(#cielo)"/>
+      <g fill="#EEF2F6"><circle cx="40" cy="50" r="1.4"/><circle cx="120" cy="90" r="1"/><circle cx="330" cy="60" r="1.6"/><circle cx="360" cy="150" r="1"/><circle cx="70" cy="170" r="1.2"/><circle cx="250" cy="30" r="1"/></g>
+      <g clip-path="url(#cp)"><rect x="-100" y="230" width="600" height="500" filter="url(#tinta)"/></g>
+      <circle cx="200" cy="650" r="390" fill="none" stroke="#7E94A3" stroke-width="12" opacity=".35" filter="url(#b7)"/><circle cx="200" cy="650" r="390" fill="none" stroke="#DAA520" stroke-width="2.5" opacity=".8" filter="url(#b1)"/>
+      <g transform="translate(205 170) rotate(9) scale(1.2)"><use href="#pluma"/><use href="#cohete"/></g>
+    </g>
+  </svg>
+</div></section>
+
+<section class="fondo" id="camino"><div class="in">
+  <h2>El camino hacia el despegue</h2>
+  <p class="l">Ocho etapas, de la idea al cielo.</p>
+  <div class="ets">
+    <div class="et"><div class="n">01</div><h3>Formación del equipo</h3><p>Nace Equipos Regulus S.A. de C.V., con cuatro integrantes.</p><p class="fe">25 de septiembre de 2026</p></div>
+    <div class="et"><div class="n">02</div><h3>Diseño empírico del paracaídas</h3><p>Se partió de una geometría circular que no lograba desplegarse ni generar la curvatura adecuada para retener el aire, evolucionando hacia un diseño hexagonal con mejoras notables. Tras probar diversos materiales y dimensiones, se seleccionó una bolsa de basura negra de entre 17 cm y 40 cm que permitió conservar el volumen interior y lograr un descenso controlado.</p><p class="fe">2 de octubre de 2026</p></div>
+    <div class="et"><div class="n">03</div><h3>Modelación del descenso</h3><p>La dinámica de caída se modeló mediante códigos en MATLAB fundamentados en la segunda ley de Newton, complementados con el simulador Rocket Physics Lab (RPL). Esta validación virtual previa permitió anticipar comportamientos y reducir iteraciones físicas innecesarias antes de pasar a las pruebas experimentales.</p><p class="fe">Desde el 9 de octubre hasta el 27 de noviembre de 2026</p></div>
+    <div class="et"><div class="n">04</div><h3>Simulaciones aerodinámicas</h3><p>El análisis aerodinámico se apoyó en los modelos y simulaciones de SolidWorks para estimar el coeficiente de arrastre y la velocidad terminal. A su vez, el simulador RPL orientó ajustes dimensionales para incrementar la eficiencia y reducir la velocidad de descenso.</p><p class="fe">Desde el 9 de octubre hasta el 4 de diciembre del 2026</p></div>
+    <div class="et"><div class="n">05</div><h3>Caracterización del motor</h3><p>Prueba estática del motor Estes A10-3T y curva empuje–tiempo.</p><p class="fe">29 de octubre de 2026</p></div>
+    <div class="et"><div class="n">06</div><h3>Diseño y manufactura</h3><p>Diseño en Rocket Physics Lab y SolidWorks, e impresión 3D en PLA aero.</p><p class="fe">Desde el 23 de noviembre hasta el 4 de diciembre de 2026</p></div>
+    <div class="et"><div class="n">07</div><h3>Simulación y predicción</h3><p>Simulación y predicción del vuelo en MATLAB y en Rocket Physics Lab (masa base de 48.1 g en RPL / ~49 g a 49.4 g en prototipo y apogeo predicho de 61.5–61.6 m).</p><p class="fe">Desde el 9 de octubre hasta el 4 de diciembre de 2026</p></div>
+    <div class="et"><div class="n">08</div><h3>Lanzamientos y validación</h3><p>Misiones ALFA-4, BETA-2 y GAMMA.</p><p class="fe">13 de noviembre, 27 de noviembre y 4 de diciembre de 2026</p></div>
+  </div>
+</div></section>
+
+<section id="anatomia">
+  <h2>Así está hecho nuestro cohete</h2>
+  <p class="l">Así diseñamos y construimos Astrion, de la simulación a la pieza impresa.</p>
+  <div class="anat"><svg viewBox="0 0 800 520" role="img" aria-label="Esquema del cohete con su largo, diámetro, masa y motor">
+    <ellipse cx="400" cy="260" rx="300" ry="240" fill="url(#glow)" opacity=".5"/>
+    <g transform="translate(400 200) scale(1.7)"><use href="#pluma"/><use href="#cohete"/></g>
+    <g stroke="#7E94A3" stroke-width="1.2" stroke-dasharray="4 5" fill="none"><path d="M360 110H200M365 235H200M440 330H600M440 440H600"/></g>
+    <g class="dato"><text class="k" x="60" y="95">Largo</text><text class="v" x="60" y="122">33.2 cm</text>
+    <text class="k" x="60" y="220">Diámetro</text><text class="v" x="60" y="247">28 mm</text>
+    <text class="k" x="610" y="318">Masa</text><text class="v" x="610" y="345">49 g</text>
+    <text class="k" x="610" y="428">Motor</text><text class="v" x="610" y="455">Estes A10-3T</text></g>
+  </svg></div>
+
+  <div class="stats"><div><b>18.5 cm</b><span>centro de masa</span></div><div><b>24.8 cm</b><span>centro de presión</span></div><div><b>2.24 cal</b><span>margen de estabilidad</span></div><div><b>33.2 cm</b><span>longitud total</span></div></div>
+  <p class="nota">Valores del diseño en Rocket Physics Lab Sinaloa.</p>
+  <h3 class="sub3">El cohete en Rocket Physics Lab</h3>
+  <figure class="fig"><img src="img/rpl-diseno.png" alt="Captura de Rocket Physics Lab con el diseño Mi cohete Rocket Tec: ojiva, cuerpo, aletas y motor" width="1600" height="645" loading="lazy"><figcaption>Diseño de Astrion en Rocket Physics Lab Sinaloa.</figcaption></figure>
+  <h3 class="sub3">Componentes en SolidWorks</h3>
+  <div class="gal g2"><figure class="fig c"><img src="img/solidworks-ojiva.png" alt="Modelo 3D de la ojiva y la sección superior del cuerpo en SolidWorks" width="800" height="461" loading="lazy"><figcaption>Ojiva.</figcaption></figure><figure class="fig c"><img src="img/solidworks-aletas.png" alt="Modelo 3D de una aleta con su base en SolidWorks" width="700" height="701" loading="lazy"><figcaption>Aleta.</figcaption></figure></div>
+  <h3 class="sub3">Materiales e impresión 3D</h3>
+  <p class="l">La ojiva, las aletas y el portamotor se imprimieron en 3D con PLA aero. El cuerpo se forma con una hoja de 100 g/m².</p>
+  <div class="gal">
+    <figure class="fig"><img src="img/ojiva-impresa.jpg" alt="Ojiva blanca impresa sobre una báscula" width="800" height="1067" loading="lazy"><figcaption>Ojiva impresa.</figcaption></figure>
+    <figure class="fig"><img src="Nuevos recursos para landing page/portamotor_nuevo.jpeg" alt="Portamotor impreso en 3D en PLA aero" loading="lazy"><figcaption>Portamotor impreso.</figcaption></figure>
+    <figure class="fig"><img src="Nuevos recursos para landing page/aletas_separadas.jpeg" alt="Aletas impresas en 3D en PLA aero" loading="lazy"><figcaption>Aletas impresas.</figcaption></figure>
+    <figure class="fig"><img src="img/tapon-impreso.jpg" alt="Tapón blanco impreso sobre una báscula" width="800" height="1067" loading="lazy"><figcaption>Tapón impreso.</figcaption></figure>
+    <figure class="fig"><img src="Nuevos recursos para landing page/Cuerpo_peso_correcto.jpeg" alt="Cuerpo del cohete con el peso correcto sobre báscula" loading="lazy"><figcaption>Cuerpo del cohete (peso verificado).</figcaption></figure>
+    <figure class="fig"><img src="img/recuperacion.jpg" alt="Paracaídas con cordones naranjas sobre una báscula" width="800" height="1067" loading="lazy"><figcaption>Sistema de recuperación.</figcaption></figure>
+  </div>
+  <h3 class="sub3">Evidencia de SOLIDWORKS Flow Simulation (paracaídas)</h3>
+  <div class="gal g2"><figure class="fig c"><img src="Nuevos recursos para landing page/Evidencia solid works paracaidas.jpeg" alt="Evidencia de SOLIDWORKS Flow Simulation del paracaídas" loading="lazy"><figcaption>Análisis de flujo de aire del paracaídas en SOLIDWORKS Flow Simulation.</figcaption></figure></div>
+  <h3 class="sub3">Cohete terminado</h3>
+  <div class="gal"><figure class="fig"><img src="Nuevos recursos para landing page/cohete-construido.jpg" alt="Cohete Astrion terminado y ensamblado" loading="lazy"><figcaption>Astrion ensamblado (masa de referencia ~49 g / 49.4 g real y 48.1 g en RPL).</figcaption></figure></div>
+  <h3 class="sub3">Paso a paso de la construcción y ensamble</h3>
+  <div class="gal g2"><figure class="fig c"><img src="construccionparacaidas.jpg" alt="Diagrama visual del paso a paso del proceso de ensamble del cohete Astrion" loading="lazy"><figcaption>Diagrama ilustrativo del proceso de ensamble del cohete Astrion.</figcaption></figure></div>
+  <ol class="mt" style="padding-left:1.3rem;color:#C9D3DC">
+    <li><strong>Cuerpo impreso:</strong> Se imprimió el diseño del cuerpo del cohete sobre la hoja para darle identidad visual.</li>
+    <li><strong>Unión cuerpo-portamotor:</strong> Se colocó cinta doble cara en el portamotor y se pegó y enrolló la hoja de forma circular y justa.</li>
+    <li><strong>Ajuste de ojiva:</strong> Se probó el ajuste de la ojiva antes de asegurar con cinta.</li>
+    <li><strong>Fijación de aletas y motor:</strong> Se colocaron las aletas en el portamotor y se insertó el motor Estes A10-3T.</li>
+    <li><strong>Papel retardante:</strong> Se pesaron 2 g de papel retardante, se hicieron bolita y se introdujeron dentro del cuerpo del cohete.</li>
+    <li><strong>Preparación de ojiva:</strong> Se colocó el clip de amarre en la tapa de la ojiva y, antes de cerrarla con el tapón, se agregaron 1.5 g de plastilina como lastre y el altímetro Estes.</li>
+    <li><strong>Plegado de paracaídas:</strong> Se dobló y acomodó el paracaídas negro con cuerdas naranjas para sujetarlo al clip.</li>
+    <li><strong>Inserción y cierre:</strong> Se insertó el paracaídas invertido con la bolsa/cúpula hacia dentro del cuerpo del cohete y se colocó la ojiva para cerrar el ensamblaje final.</li>
+  </ol>
+  <h3 class="sub3">Paso a paso de la construcción y ensamble</h3>
+  <div class="gal g2"><figure class="fig c"><img src="construccionparacaidas.jpg" alt="Diagrama visual del paso a paso del proceso de ensamble del cohete Astrion" loading="lazy"><figcaption>Diagrama ilustrativo del proceso de ensamble del cohete Astrion.</figcaption></figure></div>
+  <ol class="mt" style="padding-left:1.3rem;color:#C9D3DC">
+    <li><strong>Cuerpo impreso:</strong> Se imprimió el diseño del cuerpo del cohete sobre la hoja para darle identidad visual.</li>
+    <li><strong>Unión cuerpo-portamotor:</strong> Se colocó cinta doble cara en el portamotor y se pegó y enrolló la hoja de forma circular y justa.</li>
+    <li><strong>Ajuste de ojiva:</strong> Se probó el ajuste de la ojiva antes de asegurar con cinta.</li>
+    <li><strong>Fijación de aletas y motor:</strong> Se colocaron las aletas en el portamotor y se insertó el motor Estes A10-3T.</li>
+    <li><strong>Papel retardante:</strong> Se pesaron 2 g de papel retardante, se hicieron bolita y se introdujeron dentro del cuerpo del cohete.</li>
+    <li><strong>Preparación de ojiva:</strong> Se colocó el clip de amarre en la tapa de la ojiva y, antes de cerrarla con el tapón, se agregaron 1.5 g de plastilina como lastre y el altímetro Estes.</li>
+    <li><strong>Plegado de paracaídas:</strong> Se dobló y acomodó el paracaídas negro con cuerdas naranjas para sujetarlo al clip.</li>
+    <li><strong>Inserción y cierre:</strong> Se insertó el paracaídas invertido con la bolsa/cúpula hacia dentro del cuerpo del cohete y se colocó la ojiva para cerrar el ensamblaje final.</li>
+  </ol>
+</section>
+
+<section class="fondo" id="simulacion"><div class="in">
+  <h2>Experimentación y simulación</h2>
+  <p class="l">Datos del diseño «Mi cohete Rocket Tec», capturado en Rocket Physics Lab Sinaloa con el motor Estes A10-3T.</p>
+  <div class="fics"><div class="fic"><h3>Ojiva</h3><dl><dt>Forma</dt><dd>elíptica</dd><dt>Material</dt><dd>PLA aero</dd><dt>Largo</dt><dd>80 mm</dd><dt>Diámetro</dt><dd>28 mm</dd><dt>Masa</dt><dd>5 g</dd></dl></div><div class="fic"><h3>Cuerpo</h3><dl><dt>Largo</dt><dd>215.9 mm</dd><dt>Diámetro</dt><dd>28 mm</dd><dt>Masa</dt><dd>7 g</dd><dt>Hoja</dt><dd>orientación corta</dd><dt>Gramaje</dt><dd>100 g/m²</dd><dt>Grosor</dt><dd>0.15 mm</dd></dl></div><div class="fic"><h3>Aletas</h3><dl><dt>Cantidad</dt><dd>4</dd><dt>Perfil</dt><dd>cuadrado</dd><dt>Cuerda en la raíz</dt><dd>48 mm</dd><dt>Cuerda en la punta</dt><dd>3 mm</dd><dt>Envergadura</dt><dd>24 mm</dd><dt>Flecha</dt><dd>45°</dd><dt>Grosor</dt><dd>1.95 mm</dd><dt>Desplazamiento desde la cola</dt><dd>−12 mm</dd><dt>Material</dt><dd>PLA aero</dd><dt>Masa</dt><dd>3.4 g</dd></dl></div><div class="fic"><h3>Portamotor</h3><dl><dt>Material</dt><dd>PLA aero</dd><dt>Masa</dt><dd>3.2 g</dd></dl></div><div class="fic"><h3>Recuperación</h3><dl><dt>Tipo</dt><dd>paracaídas hexagonal</dd><dt>Diámetro</dt><dd>400 mm</dd><dt>Coeficiente de arrastre (Cd)</dt><dd>0.75</dd><dt>Longitud de cordones</dt><dd>350 mm</dd><dt>Modelo del paracaídas</dt><dd>lineal</dd><dt>Despliegue</dt><dd>por eyección</dd><dt>Posición</dt><dd>166.9 mm</dd><dt>Masa</dt><dd>4 g</dd></dl></div><div class="fic"><h3>Altímetro</h3><dl><dt>Marca</dt><dd>Estes</dd><dt>Incluido</dt><dd>sí</dd><dt>Posición</dt><dd>82.5 mm</dd><dt>Masa</dt><dd>12 g</dd></dl></div><div class="fic"><h3>Papel retardante</h3><dl><dt>Posición</dt><dd>260.9 mm</dd><dt>Masa</dt><dd>2 g</dd></dl></div><div class="fic"><h3>Motor</h3><dl><dt>Modelo</dt><dd>Estes A10-3T</dd><dt>Masa</dt><dd>8 g</dd><dt>Propelente</dt><dd>3 g</dd><dt>Empuje</dt><dd>real, de la prueba medida</dd><dt>Arrastre en combustión, inercia y caída</dt><dd>desactivado</dd></dl></div><div class="fic"><h3>Sitio de lanzamiento</h3><dl><dt>Altitud</dt><dd>31 m</dd><dt>Temperatura</dt><dd>30 °C</dd><dt>Longitud de la guía</dt><dd>0.9 m</dd><dt>Latitud</dt><dd>24.8035</dd><dt>Longitud</dt><dd>−107.4218</dd></dl></div></div>
+  <h3 class="sub3">Masa al despegue</h3>
+  <p class="l">Sumando todos los componentes, el prototipo se actualiza a ~49 g (48.1 g configurados en RPL y 49.4 g reales en GAMMA; 44.6 g en BETA-2).</p>
+  <div class="tabla"><table>
+    <thead><tr><th>Componente</th><th>Masa</th></tr></thead>
+    <tbody><tr><td>Ojiva</td><td>5 g</td></tr><tr><td>Cuerpo</td><td>7 g</td></tr><tr><td>Aletas</td><td>3.4 g</td></tr><tr><td>Portamotor</td><td>3.2 g</td></tr><tr><td>Paracaídas</td><td>4 g</td></tr><tr><td>Altímetro</td><td>12 g</td></tr><tr><td>Papel retardante</td><td>2 g</td></tr><tr><td>Motor (con propelente)</td><td>8 g</td></tr><tr><td><b>Total (RPL / Real GAMMA)</b></td><td><b>48.1 g / 49.4 g (~49 g)</b></td></tr></tbody></table></div>
+  <h3 class="sub3">Curva de empuje del motor</h3>
+  <p class="l">Prueba «Corrida7_limpia»: 1,017 muestras de fuerza entre 0 y 10.16 s. La gráfica muestra solo el momento en que el motor empuja.</p>
+  <div class="empuje"><svg viewBox="0 0 800 300" role="img" aria-label="Curva de empuje del motor A10-3T: pico de 19.9 newtons a los 3.86 segundos de la prueba">
+    <g stroke="#7E94A3" stroke-width="1" fill="#7E94A3" font-size="12" font-family="Inter,sans-serif"><g opacity=".25"><path d="M70 239.8H770"/><path d="M70 188.6H770"/><path d="M70 137.5H770"/><path d="M70 86.4H770"/><path d="M70 35.2H770"/></g>
+    <path d="M70 25V250H770" fill="none" opacity=".7"/><path d="M65 239.8h5"/><text x="60" y="243.8" text-anchor="end" stroke="none">0</text><path d="M65 188.6h5"/><text x="60" y="192.6" text-anchor="end" stroke="none">5</text><path d="M65 137.5h5"/><text x="60" y="141.5" text-anchor="end" stroke="none">10</text><path d="M65 86.4h5"/><text x="60" y="90.4" text-anchor="end" stroke="none">15</text><path d="M65 35.2h5"/><text x="60" y="39.2" text-anchor="end" stroke="none">20</text><path d="M70.0 250v5"/><text stroke="none" x="70.0" y="274" text-anchor="middle">3.7</text><path d="M210.0 250v5"/><text stroke="none" x="210.0" y="274" text-anchor="middle">3.8</text><path d="M350.0 250v5"/><text stroke="none" x="350.0" y="274" text-anchor="middle">3.9</text><path d="M490.0 250v5"/><text stroke="none" x="490.0" y="274" text-anchor="middle">4.0</text><path d="M630.0 250v5"/><text stroke="none" x="630.0" y="274" text-anchor="middle">4.1</text><path d="M770.0 250v5"/><text stroke="none" x="770.0" y="274" text-anchor="middle">4.2</text></g>
+    <polygon points="70.0,239.8 70.0,239.8 84.0,239.7 98.0,239.8 112.0,239.8 126.0,239.8 140.0,239.8 154.0,239.7 168.0,239.7 182.0,239.7 196.0,239.8 210.0,239.8 224.0,239.8 238.0,239.7 252.0,239.7 266.0,237.3 280.0,182.7 294.0,36.7 308.0,47.9 322.0,98.2 336.0,127.5 350.0,148.7 364.0,158.8 378.0,173.9 392.0,180.1 406.0,196.2 420.0,202.4 434.0,211.1 448.0,218.6 462.0,224.3 476.0,230.1 490.0,231.1 504.0,233.0 518.0,235.1 532.0,234.6 546.0,234.8 560.0,234.9 574.0,235.4 588.0,235.7 602.0,236.3 616.0,236.5 630.0,244.1 644.0,235.2 658.0,236.1 672.0,236.1 686.0,237.0 700.0,237.7 714.0,238.7 728.0,237.9 742.0,237.7 756.0,238.5 770.0,238.7 770.0,239.8" fill="#DAA520" opacity=".18"/>
+    <polyline points="70.0,239.8 84.0,239.7 98.0,239.8 112.0,239.8 126.0,239.8 140.0,239.8 154.0,239.7 168.0,239.7 182.0,239.7 196.0,239.8 210.0,239.8 224.0,239.8 238.0,239.7 252.0,239.7 266.0,237.3 280.0,182.7 294.0,36.7 308.0,47.9 322.0,98.2 336.0,127.5 350.0,148.7 364.0,158.8 378.0,173.9 392.0,180.1 406.0,196.2 420.0,202.4 434.0,211.1 448.0,218.6 462.0,224.3 476.0,230.1 490.0,231.1 504.0,233.0 518.0,235.1 532.0,234.6 546.0,234.8 560.0,234.9 574.0,235.4 588.0,235.7 602.0,236.3 616.0,236.5 630.0,244.1 644.0,235.2 658.0,236.1 672.0,236.1 686.0,237.0 700.0,237.7 714.0,238.7 728.0,237.9 742.0,237.7 756.0,238.5 770.0,238.7" fill="none" stroke="#DAA520" stroke-width="2.5" stroke-linejoin="round"/>
+    <text x="420" y="292" text-anchor="middle" fill="#7E94A3" font-size="13" font-family="Inter,sans-serif">tiempo de la prueba (s)</text>
+    <text x="16" y="140" fill="#7E94A3" font-size="13" font-family="Inter,sans-serif" transform="rotate(-90 16 140)" text-anchor="middle">empuje (N)</text>
+  </svg></div>
+  <div class="stats"><div><b>19.9 N</b><span>empuje máximo, a los 3.86 s de la prueba</span></div><div><b>≈ 0.13 s</b><span>tiempo con empuje mayor al 5 % del máximo</span></div><div><b>≈ 0.91 N·s</b><span>impulso total, integrando la curva</span></div></div>
+  <p class="nota">El pico, el tiempo y el impulso se calcularon a partir de la tabla de la prueba.</p>
+
+  <h3 class="sub3">Prueba estática del motor</h3>
+  <p class="l">Medimos la fuerza del motor Estes A10-3T contra el tiempo. De esa prueba sale la curva de empuje que usa la simulación.</p>
+  <div class="gal g2"><figure class="fig c"><img src="img/prueba-estatica.png" alt="Gráfica de fuerza contra tiempo de la corrida del equipo Regulus, con un pico cerca de los 4 segundos" width="460" height="293" loading="lazy"><figcaption>Gráfica de la prueba estática.</figcaption></figure><div class="vid"><h4>Video de la prueba estática</h4><video controls preload="metadata" playsinline><source src="Prueba_estatica_video.mp4" type="video/mp4">Tu navegador no puede reproducir este video. <a href="Prueba_estatica_video.mp4">Descárgalo aquí</a>.</video></div></div>
+  <h3 class="sub3">Pruebas del paracaídas</h3>
+  <p class="l">Se partió de una geometría circular que no lograba desplegarse ni generar la curvatura adecuada para retener el aire, evolucionando hacia un diseño hexagonal con mejoras notables. Tras probar diversos materiales y dimensiones, se seleccionó una bolsa de basura negra de entre 17 cm y 40 cm que permitió conservar el volumen interior y lograr un descenso controlado (prueba desde ~12.1 m con carga de 17 g).</p>
+  <div class="vids">
+    <div class="vid"><h4>Video 1 — Prueba de paracaídas (Video1_pruebaparacaidas)</h4><video controls preload="metadata" playsinline><source src="Video1_pruebaparacaidas.mp4" type="video/mp4">Tu navegador no puede reproducir este video. <a href="Video1_pruebaparacaidas.mp4">Descárgalo aquí</a>.</video></div>
+    <div class="vid"><h4>Video 2 — Prueba de paracaídas (Video2_pruebaparacaidas)</h4><video controls preload="metadata" playsinline><source src="Video2_pruebaparacaidas.mp4" type="video/mp4">Tu navegador no puede reproducir este video. <a href="Video2_pruebaparacaidas.mp4">Descárgalo aquí</a>.</video></div>
+  </div>
+  <h3 class="sub3">Herramientas y para qué las usamos</h3>
+  <div class="tabla"><table>
+    <thead><tr><th>Herramienta</th><th>Para qué sirvió</th></tr></thead>
+    <tbody>
+      <tr><td>SolidWorks</td><td>Modelar en 3D la ojiva, las aletas y componentes antes de imprimirlas.</td></tr>
+      <tr><td>SolidWorks Flow Simulation</td><td>Se empleó para analizar el comportamiento del flujo de aire en el paracaídas y evaluar sus características aerodinámicas antes de las pruebas físicas. Este análisis permitió observar cómo interactuaba la geometría con el aire para respaldar las decisiones de diseño.</td></tr>
+      <tr><td>MATLAB</td><td>La dinámica de caída se modeló mediante códigos en MATLAB fundamentados en la segunda ley de Newton, complementados con el simulador Rocket Physics Lab (RPL). Esta validación virtual previa permitió anticipar comportamientos y reducir iteraciones físicas innecesarias antes de pasar a las pruebas experimentales.</td></tr>
+      <tr><td>Rocket Physics Lab Sinaloa</td><td>El análisis aerodinámico se apoyó en los modelos y simulaciones de SolidWorks para estimar el coeficiente de arrastre y la velocidad terminal. A su vez, el simulador RPL orientó ajustes dimensionales para incrementar la eficiencia y reducir la velocidad de descenso (apogeo predicho de 61.5–61.6 m con 48.1 g).</td></tr>
+    </tbody></table></div>
+</div></section>
+
+<section id="vuelo"><div class="in">
+  <h2>La física del vuelo</h2>
+  <p class="l">Un vuelo tiene cuatro fases. En el lanzamiento GAMMA ocurrieron las cuatro.</p>
+  <div class="ets"><div class="et"><div class="n">I</div><h3>Despegue – MaxQ</h3><p>El motor empuja y el cohete acelera hasta el momento de máxima presión dinámica.</p></div><div class="et"><div class="n">II</div><h3>MaxQ – Apogeo</h3><p>Termina el empuje. El cohete sube frenado por su peso y por el arrastre hasta el punto más alto.</p></div><div class="et"><div class="n">III</div><h3>Apogeo – Separación</h3><p>En el apogeo la carga de eyección separa la ojiva y libera el paracaídas.</p></div><div class="et"><div class="n">IV</div><h3>Recuperación</h3><p>El paracaídas frena la caída y el cohete regresa al suelo.</p></div></div>
+  <h3 class="sub3">Fuerzas principales</h3>
+  <div class="cr"><div><b>Empuje (T)</b><span>La fuerza del motor, que impulsa al cohete hacia arriba.</span></div><div><b>Peso (W)</b><span>La atracción de la Tierra, que siempre lo jala hacia abajo.</span></div><div><b>Arrastre (D)</b><span>La resistencia del aire, que se opone al movimiento.</span></div></div>
+  <h3 class="sub3">Las curvas del vuelo</h3>
+  <p class="l">Fuerza, aceleración, velocidad y posición contra el tiempo, de la simulación de nuestro diseño.</p>
+  <div class="gal g2">
+    <figure class="fig c"><img src="img/grafica-fuerzas.png" alt="Gráfica de fuerzas y suma de fuerzas contra el tiempo, con empuje, peso y arrastre" width="1400" height="515" loading="lazy"><figcaption>Fuerzas y suma de fuerzas ΣF.</figcaption></figure>
+    <figure class="fig c"><img src="img/grafica-aceleracion.png" alt="Gráfica de aceleración contra el tiempo, con un pico al inicio" width="1400" height="515" loading="lazy"><figcaption>Aceleración a(t) = dv/dt.</figcaption></figure>
+    <figure class="fig c"><img src="img/grafica-velocidad.png" alt="Gráfica de velocidad contra el tiempo, que sube durante el empuje y luego baja" width="1400" height="515" loading="lazy"><figcaption>Velocidad v(t).</figcaption></figure>
+    <figure class="fig c"><img src="img/grafica-posicion.png" alt="Gráfica de posición contra el tiempo, que sube hasta el apogeo y baja hasta el suelo" width="1400" height="515" loading="lazy"><figcaption>Posición s(t).</figcaption></figure>
+  </div>
+</div></section>
+
+<section class="fondo" id="misiones">
+  <h2>Misiones de lanzamiento</h2>
+  <p class="l">Nuestras tres ventanas de lanzamiento en el Campus Sinaloa: ALFA-4, BETA-2 y GAMMA.</p>
+  <div class="mis">
+  <article class="mc">
+    <span class="tag">ALFA-4</span>
+    <h3>Misión ALFA-4</h3>
+    <p class="fec">13 de noviembre de 2026, 8:14 a. m. (hora de Sinaloa)</p>
+    <img src="alfa-foto.jpg" alt="Integrantes del equipo sentados en el pasto con el cohete después del lanzamiento ALFA-4" loading="lazy" width="1100" height="825">
+    <dl><dt>Versión del diseño</dt><dd>PLA</dd><dt>Masa lista para despegar</dt><dd>60.3 g</dd><dt>Motor</dt><dd>Estes A10-3T</dd><dt>Motores restantes</dt><dd>2</dd><dt>Encendido</dt><dd>encendió y salió de la base</dd><dt>Trayectoria</dt><dd>presentó giros u oscilaciones</dd><dt>Paracaídas</dt><dd>no se desplegó</dd><dt>Recuperación</dt><dd>recuperado parcialmente</dd><dt>Sensor</dt><dd>no se utilizó</dd></dl>
+    <h4>Observaciones</h4><p>El cohete careció de un movimiento recto, de estabilidad y de altura, lo que resultó en que, la segunda explosión, la encargada de desplegar el paracaídas, se realizó en el suelo, evitando el despliegue del paracaídas en el aire. Asimismo, al no utilizar un papel protector dentro del cohete, esto resultó en el derretimiento de partes del paracaídas, y el cuerpo quedo un tanto dañado al no ser los suficientemente resistente.</p>
+    <p class="fol">Folio: ALFA-4-G503-E04-R80a5bd02-fab9-4e35-9938-c0578cb3d858</p>
+  </article>
+  <article class="mc">
+    <span class="tag">BETA-2</span>
+    <h3>Misión BETA-2</h3>
+    <p class="fec">27 de noviembre de 2026, 9:54 a. m. (hora de Sinaloa)</p>
+    <img src="beta-foto.jpg" alt="Integrantes del equipo junto a la malla del campo después del lanzamiento BETA-2" loading="lazy" width="1100" height="825">
+    <dl><dt>Versión del diseño</dt><dd>PLA AERO</dd><dt>Masa lista para despegar</dt><dd>44.6 g</dd><dt>Motor</dt><dd>Estes A10-3T</dd><dt>Motores restantes</dt><dd>1</dd><dt>Encendido</dt><dd>encendió y salió de la base</dd><dt>Trayectoria</dt><dd>principalmente vertical</dd><dt>Paracaídas</dt><dd>se desplegó completamente</dd><dt>Recuperación</dt><dd>recuperado completo</dd><dt>Sensor</dt><dd>no se utilizó</dd></dl>
+    <h4>Observaciones</h4><p>El cohete despegó con una gran velocidad, lo que lo hizo alcanzar una altura considerablemente alta. Su trayectoria no fue del todo recta, pero en su mayoría y comienzo si lo fue, pues a medida que avanzaba, en caso que se desviará un poco, en el video tomado (disponible en teams en la carpeta Beta) se observa como va estabilizándose por sí solo. El paracaídas, cayo fuera del campo de futbol, cerca del campo de beisbol, no se alejó demasiado pero no cayó dentro del primero mencionado. Se recuperaron todas las partes del diseño, portamotor, aletas, ojiva, paracaídas y cuerpo, a excepción del papel retardante que se perdió a causa de la explosión. Sin embargo, al momento de querer extraer el motor quemado del portamotor, con ayuda del profesor Daniel Velducea, este se rompió porque, a causa del calor, quedó parcialmente pegado al portamotor, lo que lo hacía imposible de sacar sin romperlo. Pero en general, fue un lanzamiento exítoso en el despegue, proceso, caída y recuperación.</p><h4>Interpretación</h4><p>La explicación de su funcionamiento adecuado fue el buen uso de la simulación, así como el respeto hacía los pesos y medidas ya que, antes de probarlo, como equipo nos aseguramos que todos los pesos y medidas fueran reales, y que la simulación arrojara un resultado favorable. Esto demostró que en centro de masa y centro de presión estaban donde el simulador indicaba, pues mostró una estabilidad favorable. Del mismo modo, las aletas cumplieron con lo establecido en el simulador, así como la ojiva y el paracaídas. En resumidas palabras, el hecho de asegurarnos antes de lanzar sin comprobar, ayudó a que el lanzamiento fuera exitoso.</p><h4>Cambio propuesto</h4><p>El cambio que haría fuera pegar correctamente el cuerpo del paracaídas al portamotor, para temas de estética, pero también por temas de seguridad para la ojiva, pues tenemos entendido que al no estar bien colocada, puede generar una expulsión no favorable de esta. Asimismo, probaría el paracaídas con un pequeño hoyo, para observar si cambia la velocidad al caer o la estabilidad con la que cae.</p>
+    <p class="fol">Folio: BETA-2-G503-E04-Rd7536b69-67e9-4efc-aad1-cec9fa3a7276</p>
+  </article>
+  <article class="mc">
+    <span class="tag">GAMMA</span>
+    <h3>Misión GAMMA</h3>
+    <p class="fec">4 de diciembre de 2026, 8:46 a. m. (hora de Sinaloa)</p>
+    <dl><dt>Versión del diseño</dt><dd>PLA AERO</dd><dt>Masa real del cohete</dt><dd>49.4 g</dd><dt>Motor</dt><dd>Estes A10-3T</dd><dt>Motores restantes</dt><dd>4</dd><dt>Resultado</dt><dd>Encendió y salió de la base (lanzamiento exitoso)</dd><dt>Recuperación</dt><dd>Recuperado completo</dd><dt>Fases del vuelo</dt><dd>ocurrieron las cuatro</dd><dt>Apogeo predicho en RPL</dt><dd>61.5 m (61.6 m en reporte)</dd><dt>Masa configurada en RPL</dt><dd>48.1 g</dd><dt>Apogeo real</dt><dd>58 m (Altímetro Electrónico Estes, modelo 2246)</dd><dt>Condiciones en campo</dt><dd>33.1 °C · 44 % humedad</dd><dt>Paracaídas</dt><dd>Se desplegó completamente · Sin quemaduras observadas</dd><dt>Estabilidad y descenso</dt><dd>Estable · Controlado con paracaídas · Aterrizaje suave</dd></dl>
+    <h4>Bitácora — Observaciones</h4><p>El cohete inició su despegue con una gran velocidad y alcanzó una altura válida y dentro del rango permitido (50 - 70 metros). Durante el ascenso su trayectoria fue mayormente vertical, sin embargo, al final se puede notar como existe una breve inclinación, esto se puede apreciar en el video mostrado en la sección de "Misiones" en la carpeta "GAMMA", ya que, al momento de disparar el cohete, este expulsó una estela de humo, en donde se observa claramente la trayectoria del vuelo.<br>Al llegar al punto más alto, se expulsó el paracaídas completamente abierto de manera exitosa.<br>Durante el descenso, el cohete no siguió una línea recta, ya que se puede apreciar una pequeña desviación debido al viento que estaba corriendo durante la prueba, lo cual modifico el aterrizaje del vuelo. La misión se cumplió ya que el paracaídas logró aterrizar dentro de la cancha y su altura estuvo dentro del rango, a pesar de las condiciones climáticas.<br>Se lograron recuperar cada una de las partes como el cuerpo, la ojiva, el paracaídas, el altímetro, la plastilina, el porta -motor y las aletas, a excepción del papel retardante y una aleta, ya que antes del vuelo se encontraba demasiado frágil.<br>En conclusión, fue un lanzamiento bueno y exitoso, en cada etapa: despegue, proceso, caída y recuperación.</p>
+    <h4>Bitácora — Explicación</h4><p>Gracias a que la trayectoria fue mayormente recta y estable, se puede confirmar que el centro de masa y el centro de presión estaban ubicados de manera correcta y como la simulación lo indicaba, ya que antes de lanzar el cohete se realizaron cambios en las masas para que el cohete alcanzara una menor altura, es por eso que se respetaron las medidas exactas mostradas en el simulador antes de realizar el lanzamiento. <br>Que el cohete pudiera aterrizar dentro de la cancha, es el resultado de los cambios realizados tanto en el paracaídas como en la masa del cohete, funcionó y permitió que el paracaídas alcanzara una menor altura y al momento de descender fuera más rápido, para evitar desviaciones.<br>Debido al viento, pudimos notar como es un factor muy importante a considerar, que el simulador no toma en cuenta a la hora de realizar las predicciones.</p>
+    <h4>Bitácora — Mejora propuesta</h4><p>Para un próximo lanzamiento se podría tomar en cuenta realizar un paracaídas más pequeño, para así poder generar un descenso más rápido y recto, en donde el viento tendría menos tiempo de poder desviarlo, obviamente tomando en cuenta que el paracaídas sea lo suficientemente grande como para obtener un aterrizaje suave.</p>
+    <p class="fol">Folio: GAMMA-503-04-G503-E04-Reecd5620-6c2e-456e-b7f3-30f60daa290c</p>
+  </article>
+  </div>
+
+  <h3 class="sub3">Antes y después del lanzamiento</h3>
+  <div class="gal g2"><figure class="fig"><img src="img/foto-antes.jpg" alt="El equipo con bata, gafete y casco antes del lanzamiento" width="1100" height="825" loading="lazy"><figcaption>Antes del lanzamiento.</figcaption></figure><figure class="fig"><img src="img/foto-despues.jpg" alt="El equipo con bata y casco en el patio del campus después del lanzamiento" width="900" height="1200" loading="lazy"><figcaption>Después del lanzamiento.</figcaption></figure></div>
+  <h3 class="sub3">Videos del lanzamiento GAMMA</h3>
+  <div class="vids"><div class="vid"><h4>Cámara lenta</h4><video controls preload="metadata" playsinline><source src="AD26_F1025B_Grupo503_Equipo04_Video_SlowMotion.mp4" type="video/mp4">Tu navegador no puede reproducir este video. <a href="AD26_F1025B_Grupo503_Equipo04_Video_SlowMotion.mp4">Descárgalo aquí</a>.</video></div><div class="vid"><h4>Vuelo completo</h4><video controls preload="metadata" playsinline><source src="AD26_F1025B_Grupo503_Equipo04_Video_FullFlight.mp4" type="video/mp4">Tu navegador no puede reproducir este video. <a href="AD26_F1025B_Grupo503_Equipo04_Video_FullFlight.mp4">Descárgalo aquí</a>.</video></div></div>
+</section>
+
+<section id="datos"><div class="in">
+  <h2>Lo que calculamos frente a lo que pasó</h2>
+  <p class="l">Comparamos la predicción de nuestro modelo con lo que midió el altímetro en el vuelo GAMMA.</p>
+  <div class="stats">
+    <div><b>61.5–61.6 m</b><span>apogeo predicho en RPL (masa base 48.1 g)</span></div>
+    <div><b>58 m</b><span>apogeo real (Altímetro Estes 2246 · masa 49.4 g)</span></div>
+    <div><b>6.2 %</b><span>error porcentual (~3.6 m de diferencia)</span></div>
+  </div>
+  <div class="tabla"><table>
+    <thead><tr><th>Variable</th><th>Predicción (RPL / Modelo)</th><th>Real / Observado</th><th>Referencia / Error</th></tr></thead>
+    <tbody>
+      <tr><td>Altura máxima (apogeo)</td><td>61.5 m (bitácora RPL) / 61.6 m (reporte, a los 3.9 s)</td><td>58 m (Altímetro Estes 2246)</td><td>6.2 % (3.6 m, dentro de ±5 m y meta 50–70 m)</td></tr>
+      <tr><td>Masa del cohete</td><td>48.1 g configurados en RPL (~49 g / 49.1 g ensamblado)</td><td>49.4 g reales en GAMMA</td><td>Diferencia de 1.3 g frente a RPL</td></tr>
+      <tr><td>Velocidad máxima y aceleración</td><td>~28.1 m/s al fin del empuje (1.0 s) · a<sub>máx</sub> = 200 m/s² (0.25 s)</td><td>Despegue rápido y estable (trayectoria mayormente vertical)</td><td>Empuje pico ~9.7 N · Arrastre máx. ~0.45 N</td></tr>
+      <tr><td>Velocidad de caída / descenso</td><td>−3.3 m/s (velocidad terminal con paracaídas)</td><td>Descenso controlado y suave; leve desvío lateral por viento</td><td>Aterrizaje dentro de la cancha</td></tr>
+      <tr><td>Estado final del cohete</td><td>Estable (margen de 2.24 calibres)</td><td>Recuperado completo (salvo papel retardante y aleta frágil previa)</td><td>Sin quemaduras en paracaídas</td></tr>
+    </tbody></table></div>
+  <p class="nota">El lanzamiento de la versión PLA AERO (con motor Estes A10-3T y masa real de 49.4 g) tuvo un despegue rápido y estable, siguiendo una trayectoria mayormente vertical con una ligera inclinación hacia el final del ascenso. Al llegar al apogeo, el paracaídas se desplegó por completo sin quemaduras y permitió un descenso controlado y suave, aunque con una leve desviación lateral durante la caída antes de aterrizar dentro de la cancha. El altímetro Estes 2246 registró una altura máxima de 58 m (dentro de la meta de 50 a 70 m), y casi todas las piezas se recuperaron completas, salvo el papel retardante y una aleta frágil previa al vuelo.</p>
+  <div class="barras"><svg viewBox="0 0 800 280" role="img" aria-label="Gráfica de barras del apogeo: 61.6 metros predicho en Rocket Physics Lab y 58 metros real">
+    <g stroke="#7E94A3" stroke-width="1" opacity=".35"><path d="M70 230H770M70 170H770M70 110H770M70 50H770"/></g>
+    <g fill="#7E94A3" font-size="12" font-family="Inter,sans-serif" text-anchor="end"><text x="60" y="234">0</text><text x="60" y="174">20</text><text x="60" y="114">40</text><text x="60" y="54">60</text></g>
+    <rect x="180" y="35.2" width="140" height="194.8" fill="#7E94A3"/><rect x="480" y="56" width="140" height="174" fill="#DAA520"/>
+    <g fill="#EEF2F6" font-family="Russo One,sans-serif" font-size="20" text-anchor="middle"><text x="250" y="27">61.6 m</text><text x="550" y="48">58 m</text></g>
+    <g fill="#7E94A3" font-size="13" font-family="Inter,sans-serif" text-anchor="middle"><text x="250" y="254">Predicho en RPL (61.5–61.6 m)</text><text x="550" y="254">Real (altímetro Estes 2246)</text></g>
+  </svg></div>
+  <h3 class="sub3">Por qué hay diferencia</h3>
+  <p class="l">La simulación en RPL proyectó una altura máxima de 61.5 m (61.6 m en reporte) con una masa configurada de 48.1 g, mientras que en la prueba real se alcanzaron 58 m con 49.4 g. Esta diferencia responde a factores propios del entorno y de la construcción física:</p>
+  <div class="cr mt">
+    <div><b>Masa real y condición estructural</b><span>El cohete pesó ligeramente más de lo configurado en el simulador (49.4 g vs. 48.1 g) y contó con una aleta frágil antes del vuelo, lo que influye en la inercia, la resistencia y el rendimiento real.</span></div>
+    <div><b>Efecto del viento real</b><span>El simulador no contempla las ráfagas ni corrientes de aire presentes durante la prueba, las cuales provocaron una pequeña desviación lateral en el descenso y modificaron el punto exacto de aterrizaje.</span></div>
+    <div><b>Condiciones ambientales y dinámica real</b><span>Factores como el clima en campo (33.1 °C y 44 % de humedad), el comportamiento real del despliegue del paracaídas y la trayectoria con ligera inclinación final generan variaciones naturales frente a un modelo idealizado.</span></div>
+  </div>
+</div></section>
+
+<section class="fondo" id="aprendizajes"><div class="in">
+  <h2>Qué aprendimos</h2>
+  <p class="l">Lo que nos dejó pasar de probar a predecir.</p>
+  <div class="fics c1">
+    <div class="fic"><h3>De la ingeniería empírica a la predictiva</h3><p>El proyecto pasó de probar a ciegas —como iniciar con un paracaídas circular sin despliegue óptimo o ajustar piezas por ensayo y error— a respaldar cada decisión con modelos y simulaciones previas en MATLAB, RPL y SOLIDWORKS Flow Simulation. Esta transición permitió anticipar comportamientos, ajustar masa y geometría con criterio técnico antes del lanzamiento y usar las pruebas físicas para validar o refinar las predicciones del modelo.</p></div>
+    <div class="fic"><h3>Dificultades</h3><p>Durante el desarrollo y la prueba en campo surgieron retos prácticos que pusieron a prueba la planeación:</p><ul class="mt" style="padding-left:1.2rem;color:#C9D3DC"><li>Encontrar el diseño, material y tamaño adecuados del paracaídas para lograr apertura efectiva y descenso controlado.</li><li>Lidiar con ligeras diferencias entre la masa configurada en el simulador (48.1 g) y la masa real del cohete (49.4 g), así como con la fragilidad de una aleta previa al vuelo.</li><li>Enfrentar el viento real durante el descenso, un factor no contemplado por el simulador que desvió ligeramente la trayectoria y modificó el punto exacto de aterrizaje, aunque el cohete logró caer dentro de la cancha.</li></ul></div>
+    <div class="fic"><h3>Aprendizajes en Física, Matemáticas y Computación</h3><p><strong>Física:</strong> Se aplicaron principios de dinámica, estabilidad (relación entre centro de masa y centro de presión), aerodinámica, arrastre, velocidad terminal y efecto del viento sobre el descenso y el aterrizaje.</p><p class="mt"><strong>Matemáticas:</strong> Se tradujo el comportamiento del sistema a relaciones cuantitativas para modelar el movimiento y contrastar métricas clave como la masa y la altitud (61.5 m / 61.6 m simulados en RPL frente a 58 m medidos con el altímetro Estes 2246).</p><p class="mt"><strong>Computación:</strong> Se integraron códigos en MATLAB, simulaciones en Rocket Physics Lab (RPL) y análisis de flujo con SOLIDWORKS Flow Simulation para evaluar escenarios virtuales y tomar decisiones técnicas antes de fabricar o lanzar.</p></div>
+    <div class="fic"><h3>Mejoras</h3><ul style="padding-left:1.2rem;color:#C9D3DC"><li>Evaluar el uso de un paracaídas ligeramente más pequeño para lograr un descenso más rápido y recto frente al viento, cuidando siempre que conserve el tamaño necesario para garantizar un aterrizaje suave.</li><li>Reforzar el control de calidad y la resistencia estructural de componentes como las aletas antes del lanzamiento para evitar fragilidad previa al vuelo.</li><li>Incorporar con mayor precisión las condiciones de viento y variabilidad real al contrastar predicciones con los datos registrados en campo.</li></ul></div>
+    <div class="fic"><h3>Reflexión final</h3><p>El lanzamiento de REGULUS demostró que el verdadero valor de la ingeniería está en combinar el cálculo y la simulación con la prueba real, el registro riguroso y el trabajo coordinado del equipo. Más allá de cumplir la meta de altitud dentro del rango de 50 a 70 m y recuperar casi todo el vehículo, el proceso dejó la certeza de que cada ajuste y cada observación documentada acerca el diseño a un desempeño más confiable y maduro.</p></div>
+  </div>
+</div></section>
+
+<section id="documentacion"><div class="in">
+  <h2>Documentación</h2>
+  <p class="l">Todo lo que respalda el proyecto, en un solo lugar.</p>
+  <div class="fics c1">
+    <div class="fic">
+      <h3>Resumen del IMRaD</h3>
+      <p><strong>Introducción:</strong> El estudio aborda el reto F1025B en el Tecnológico de Monterrey (Campus Sinaloa) con el objetivo de evaluar qué tan preciso es predecir el apogeo de un cohete experimental impulsado por un motor de propelente sólido Estes A10-3T antes del vuelo, contrastando un modelo numérico en MATLAB y simulaciones en Rocket Physics Lab (RPL) frente a mediciones reales y antecedentes de cohetería experimental.</p>
+      <p class="mt"><strong>Métodos:</strong> El desarrollo se dividió en observación (física de las cuatro fases del vuelo y pruebas empíricas de un paracaídas hexagonal de 17 cm a 40 cm lanzado desde ~12.1 m con carga de 17 g), modelación fisicomatemática con la segunda ley de Newton, simulación numérica en MATLAB y en RPL (con masa base de 48.1 g y margen de estabilidad de 2.24 calibres), y experimentación en campo el 4 de diciembre de 2026 con altímetro Estes y registro en video.</p>
+      <p class="mt"><strong>Resultados:</strong> En RPL, el prototipo alcanzó un apogeo predicho de 61.6 m a los 3.9 s, velocidad máxima de ~28.1 m/s al terminar el empuje (1.0 s), aceleración máxima de 200 m/s² (0.25 s), empuje pico de ~9.7 N, arrastre máximo cercano a 0.45 N y velocidad terminal de descenso de −3.3 m/s, mientras que el altímetro real registró 58 m.</p>
+      <p class="mt"><strong>Discusión:</strong> La diferencia de 3.6 m entre lo simulado (61.6 m) y lo medido (58 m) representa un error porcentual del 6.2%, dentro del margen aceptable de ±5 m, explicado principalmente por el efecto del viento lateral, la trayectoria real, las condiciones ambientales y las banderas de arrastre omitidas en la configuración del simulador.</p>
+    </div>
+    <div class="fic">
+      <h3>Reporte final en PDF</h3>
+      <p>Consulta la versión autorizada para publicación del reporte científico IMRaD.</p>
+      <div class="btns"><a class="btn" href="AD26_F1025B_Grupo503_Equipo04_IMRaD.pdf" target="_blank" rel="noopener">Consultar reporte final (versión autorizada para publicación)</a></div>
+    </div>
+    <div class="fic">
+      <h3>Referencias y créditos</h3>
+      <p><strong>Autores (Grupo 503, Equipo 04 — Campus Sinaloa):</strong> Alondra Vanessa Sánchez Ayala (Ingeniería en Ciencia de Datos), David Benito Zazueta Félix (Ingeniería en Tecnologías Computacionales), Kate Suri Villegas Sapiens (Ingeniería en Ciencia de Datos) y Cutberto Ibarra Figueroa (Ingeniería en Robótica y Sistemas Inteligentes / Sistemas Digitales).</p>
+      <p class="mt"><strong>Plataforma y derechos del reporte:</strong> Trabajo desarrollado en el marco del reto F1025B del Tecnológico de Monterrey (semestre Agosto–Diciembre 2026), con aplicación Rocket Physics Lab Sinaloa (RPL) de Edgar Alonso Chucuán Martínez.</p>
+      <p class="mt"><strong>Fuentes principales:</strong> Documentación técnica de NASA y NASA Glenn Research Center sobre vuelo de cohetes modelo, motores, aerodinámica, estabilidad e impulso específico; MathWorks (resolución de EDOs en MATLAB); Moschidis, Bithas y Meyer (2026) sobre cohetes impresos en 3D con telemetría; Tabor (2020) sobre AzTechSat-1; y herramientas de apoyo como Claude Sonnet 5.5 y Gemini 4 Neon.</p>
+    </div>
+    <div class="fic">
+      <h3>Agradecimientos</h3>
+      <p>El equipo agradece a Sebastián de Jesús Morales Camarena (estudiante de primer semestre de Ingeniería Industrial y de Sistemas en el Tecnológico de Monterrey) por su apoyo en la construcción física del paracaídas, sus recomendaciones, métodos para asegurar su funcionamiento y la aportación de materiales para el prototipo final. Asimismo, extiende su agradecimiento a Javier Sandoval Dávila (estudiante de primer semestre de Ingeniería en Tecnologías Computacionales en el Tecnológico de Monterrey) por sus consejos y aportes en el uso de herramientas de inteligencia artificial para mejorar el modelo del paracaídas y lograr un descenso estable.</p>
+      <p class="mt">También agradecemos a Optimen y al Clúster Aeroespacial del Bajío, socio formador del reto.</p>
+    </div>
+  </div>
+  <h3 class="sub3">Galería de fotos y videos</h3>
+  <div class="gal"><figure class="fig"><img src="img/foto-antes.jpg" alt="El equipo con bata y casco antes del lanzamiento" width="1100" height="825" loading="lazy"><figcaption>Antes del lanzamiento.</figcaption></figure><figure class="fig"><img src="img/foto-despues.jpg" alt="El equipo con bata y casco después del lanzamiento" width="900" height="1200" loading="lazy"><figcaption>Después del lanzamiento.</figcaption></figure><figure class="fig"><img src="alfa-foto.jpg" alt="El equipo sentado en el pasto con el cohete después de ALFA-4" width="1100" height="825" loading="lazy"><figcaption>ALFA-4.</figcaption></figure><figure class="fig"><img src="beta-foto.jpg" alt="El equipo junto a la malla del campo después de BETA-2" width="1100" height="825" loading="lazy"><figcaption>BETA-2.</figcaption></figure></div>
+  <p class="mt"><a href="AD26_F1025B_Grupo503_Equipo04_Video_FullFlight.mp4">Video del vuelo completo</a> · <a href="AD26_F1025B_Grupo503_Equipo04_Video_SlowMotion.mp4">Video en cámara lenta</a> · <a href="Prueba_estatica_video.mp4">Video de la prueba estática</a> · <a href="Video1_pruebaparacaidas.mp4">Video1_pruebaparacaidas</a> · <a href="Video2_pruebaparacaidas.mp4">Video2_pruebaparacaidas</a></p>
+  <h3 class="sub3">Enlaces</h3>
+  <div class="btns"><a class="btn" href="https://echucuan.github.io/rpl/?v=2#inicio" target="_blank" rel="noopener">Rocket Physics Lab Sinaloa</a><a class="btn" href="https://echucuan.github.io/rocketTecSinaloa2026/index.html" target="_blank" rel="noopener">Sitio oficial Rocket Tec Sinaloa 2026</a></div>
+</div></section>
+</main>
+
+<footer><img src="logo.png" alt="Logo de Regulus"><p>Equipos Regulus S.A. de C.V.</p><p>Tec de Monterrey, Campus Sinaloa · F1025B · Rocket Tec Sinaloa 2026</p><img class="rt" src="rocket-tec.png" alt="Logotipo de Rocket Tec Sinaloa 2026"><p><a href="#inicio">Volver arriba</a></p></footer>
+
+<div id="vb"><input id="vol" type="range" min="0" max="100" value="40" aria-label="Volumen"></div>
+
+<script>
+const $=i=>document.getElementById(i),p2=n=>String(n).padStart(2,'0'),CIRC=276.46;
+$('arco').style.strokeDashoffset=0;$('pct').textContent='100%';
+const cv=$('stars'),cx=cv.getContext('2d');let S=[],W,H,sy=0;
+function aj(){W=cv.width=innerWidth;H=cv.height=innerHeight;S=Array.from({length:Math.round(W*H/5500)},()=>({x:Math.random()*W,y:Math.random()*H,r:Math.random()*1.4+.2,z:Math.random()*.6+.1,c:['#EEF2F6','#EEF2F6','#DAA520','#7E94A3'][Math.floor(Math.random()*4)],o:Math.random()*6}))}
+addEventListener('resize',aj);addEventListener('scroll',()=>sy=scrollY,{passive:true});aj();
+(function dib(t){cx.clearRect(0,0,W,H);for(const s of S){const y=((s.y-sy*s.z)%H+H)%H;cx.globalAlpha=.4+.5*(s.o%1);cx.fillStyle=s.c;cx.beginPath();cx.arc(s.x,y,s.r,0,6.3);cx.fill()}requestAnimationFrame(dib)})(0);
+// Música espacial (Web Audio). Si existe audio/musica.mp3 se usa ese archivo.
+const bt=$('musica'),vol=$('vol'),vb=$('vb');let ctx,master,mp3=null,on=false;
+function crea(){ctx=new(window.AudioContext||window.webkitAudioContext)();master=ctx.createGain();master.gain.value=0;master.connect(ctx.destination);
+const rev=ctx.createConvolver(),L=ctx.sampleRate*5,ir=ctx.createBuffer(2,L,ctx.sampleRate);
+for(let c=0;c<2;c++){const d=ir.getChannelData(c);for(let i=0;i<L;i++)d[i]=(Math.random()*2-1)*Math.pow(1-i/L,2.6)}
+rev.buffer=ir;const w=ctx.createGain();w.gain.value=.55;rev.connect(w);w.connect(master);const dr=ctx.createGain();dr.gain.value=.6;dr.connect(master);
+const bus=ctx.createGain();bus.connect(rev);bus.connect(dr);const hz=n=>440*Math.pow(2,(n-69)/12);
+const pr=[[45,57,60,64],[41,53,57,60],[48,55,60,64],[43,55,59,62]];let k=0;
+function nota(f,t,du,ty,g,fc){const o=ctx.createOscillator(),o2=ctx.createOscillator(),a=ctx.createGain(),l=ctx.createBiquadFilter();o.type=o2.type=ty;o.frequency.value=o2.frequency.value=f;o.detune.value=-9;o2.detune.value=9;l.type='lowpass';l.frequency.value=fc;
+a.gain.setValueAtTime(0,t);a.gain.linearRampToValueAtTime(g,t+du*.4);a.gain.linearRampToValueAtTime(0,t+du);o.connect(l);o2.connect(l);l.connect(a);a.connect(bus);o.start(t);o2.start(t);o.stop(t+du+.1);o2.stop(t+du+.1)}
+function comp(){const t=ctx.currentTime+.05,ac=pr[k%4],fz=Math.min(1,.55+k*.05);nota(hz(ac[0]-12),t,8,'sawtooth',.16*fz,260);ac.forEach(n=>nota(hz(n),t,8.5,'sawtooth',.05*fz,900+k%4*250));
+for(let i=0;i<16;i++){const n=ac[i%4===3?1:i%3]+12*(1+(i%2));nota(hz(n),t+i*.5,1.6,'triangle',.05,3000)}
+for(let i=0;i<4;i++){const o=ctx.createOscillator(),g=ctx.createGain(),tt=t+i*2;o.frequency.setValueAtTime(90,tt);o.frequency.exponentialRampToValueAtTime(34,tt+.5);g.gain.setValueAtTime(.4*fz,tt);g.gain.exponentialRampToValueAtTime(.001,tt+.7);o.connect(g);g.connect(bus);o.start(tt);o.stop(tt+.8)}k++}
+comp();setInterval(comp,8000)}
+function sv(){const v=vol.value/100;if(mp3)mp3.volume=v;if(master)master.gain.setTargetAtTime(v*.9,ctx.currentTime,.4)}
+async function act(){if(!mp3&&!ctx){try{const r=await fetch('audio/musica.mp3',{method:'HEAD'});if(r.ok){mp3=new Audio('audio/musica.mp3');mp3.loop=true}}catch(e){}}
+if(mp3){mp3.volume=vol.value/100;await mp3.play()}else{if(!ctx)crea();await ctx.resume();sv()}
+on=true;bt.textContent='♫ Sonido: on';bt.setAttribute('aria-pressed','true');vb.classList.add('on')}
+function sil(){if(mp3)mp3.pause();else if(ctx)master.gain.setTargetAtTime(0,ctx.currentTime,.2);on=false;bt.textContent='♫ Sonido';bt.setAttribute('aria-pressed','false');vb.classList.remove('on')}
+bt.onclick=()=>on?sil():act();vol.oninput=sv;
+</script>
+</body>
+</html>
